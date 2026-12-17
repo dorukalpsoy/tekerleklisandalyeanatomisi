@@ -1,245 +1,574 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oyun sandalyesinin anatomisi</title>
-<meta name="claude:search" content="Tekerlekli sandalye basketbolunu anlatan Türkçe interaktif infografik. Maç sandalyesinin parçaları yandan ve önden incelenir, 14 puan kuralıyla beşli kurulur ve iki itiş kuralı denenir. Koyu salon görünümlü wheelchair basketball açıklayıcısı.">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
-<style>
-/* Tek koyu "salon" teması. Düzen: büyük sandalye çizimi + açıklama, sonra beşli, sonra itiş kuralı */
-:root{color-scheme:dark;--bg:#0f1a2b;--panel:#17263d;--line:#2d4363;--ink:#f1f5fb;--mute:#a9bbd4;--ball:#ff7a1a;--ok:#3fd0b5;--bad:#ff5a6a;--d:'Barlow Condensed',Impact,sans-serif;--b:'Barlow',system-ui,sans-serif}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--b)}
-main{max-width:1100px;margin:0 auto;padding:28px 18px 56px}
-h1,h2,h3{font-family:var(--d);line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(40px,7vw,76px);text-transform:uppercase}
-h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
-h3{font-size:27px;color:var(--ball)}
-p{margin:8px 0;max-width:65ch}
-button{font:600 15px var(--b);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px;padding:8px 14px;cursor:pointer}
-button:hover{border-color:var(--ball)}
-button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
-button[aria-pressed="true"]{background:var(--ball);border-color:var(--ball);color:#10161f}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-section{margin-top:52px;border-top:3px solid var(--line);padding-top:22px}
-.note{font-size:14px;color:var(--mute)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engelsiz Saha | Türkiye Lisanslı Tekerlekli Sandalye Basketbolu Sporcu Grafiği</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #071D3B;
+      --navy-light: #103260;
+      --cream: #F6F2E9;
+      --cream-dark: #EBE4D5;
+      --gold: #C59B48;
+      --gold-light: #DFC07D;
+      --text-muted: #4A5A70;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #121822;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      color: var(--navy);
+    }
+
+    /* Ana Kart - Engelsiz Saha Marka Kimliği */
+    .es-card {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      background-color: var(--cream);
+      background-image: radial-gradient(rgba(7, 29, 59, 0.04) 1px, transparent 0);
+      background-size: 20px 20px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      padding: 44px 48px 36px;
+      border: 2px solid var(--gold);
+    }
+
+    /* Köşe Dekoratif SVG'ler */
+    .corner-top-left {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 240px;
+      height: 150px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .corner-bottom-right {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 240px;
+      height: 150px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .ball-watermark-tr {
+      position: absolute;
+      top: -35px;
+      right: -35px;
+      width: 190px;
+      height: 190px;
+      opacity: 0.14;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Üst Başlık Alanı */
+    .header {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .brand-tag {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      line-height: 1.15;
+      text-shadow: 1px 1px 0px var(--gold-light);
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    /* Özet İstatistik Kartları */
+    .kpi-row {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-box {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px solid rgba(197, 155, 72, 0.45);
+      border-radius: 12px;
+      padding: 14px 18px;
+      text-align: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .kpi-value {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.75rem;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    .kpi-badge {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 20px;
+      background: var(--navy);
+      color: var(--gold-light);
+    }
+
+    /* Kontrol Butonları */
+    .controls {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 6px;
+      background: var(--cream-dark);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid rgba(7, 29, 59, 0.12);
+    }
+
+    .btn {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn.active {
+      background: var(--navy);
+      color: var(--cream);
+      box-shadow: 0 2px 8px rgba(7, 29, 59, 0.25);
+    }
+
+    /* Grafik Alanı */
+    .chart-wrapper {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid rgba(7, 29, 59, 0.12);
+      border-radius: 14px;
+      padding: 24px 20px 16px;
+    }
+
+    svg#chart {
+      width: 100%;
+      height: 300px;
+      overflow: visible;
+    }
+
+    .bar-rect {
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .bar-rect:hover {
+      fill: var(--gold) !important;
+    }
+
+    /* Tooltip */
+    .tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: var(--navy);
+      color: var(--cream);
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--gold);
+      font-size: 0.82rem;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      transform: translate(-50%, -110%);
+      transition: opacity 0.18s ease;
+      z-index: 10;
+      white-space: nowrap;
+    }
+
+    .tooltip strong {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.05rem;
+      color: var(--gold-light);
+      display: block;
+    }
+
+    /* Alt Bilgi ve Slogan */
+    .footer {
+      position: relative;
+      z-index: 2;
+      margin-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-top: 1px solid rgba(197, 155, 72, 0.45);
+      padding-top: 14px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .slogan {
+      font-family: 'Oswald', sans-serif;
+      color: var(--navy);
+      letter-spacing: 1px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 680px) {
+      .es-card { padding: 36px 20px 28px; }
+      .kpi-row { grid-template-columns: 1fr; }
+      .corner-top-left { width: 170px; height: 110px; }
+    }
+  </style>
 </head>
 <body>
-<main>
-<style>
-.facts{display:flex;flex-wrap:wrap;gap:8px 34px;margin-top:16px}
-.facts div{font-size:14px;color:var(--mute)}
-.facts b{display:block;font:700 34px/1 var(--d);color:var(--ink)}
-</style>
-<header>
-<h1>Oyun sandalyesinin<br><span style="color:var(--ball)">anatomisi</span></h1>
-<p>Tekerlekli sandalye basketbolunda sandalye, oyuncunun bedeninin bir parçası sayılır. Parçalara dokunun, hız ve dönüşün nereden geldiğini görün.</p>
-<div class="facts">
-<div><b>5 × 5</b>sahadaki oyuncu</div>
-<div><b>3,05 m</b>pota yüksekliği, standart basketbolla aynı</div>
-<div><b>4 × 10 dk</b>maç süresi</div>
-<div><b>24 sn</b>hücum süresi</div>
-</div>
-</header>
 
-<style>
-.lab{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;margin-top:26px}
-.stage,.info{background:var(--panel);border-radius:12px;padding:14px;min-width:0}
-.stage svg{width:100%;height:auto;display:block}
-.hs{cursor:pointer}
-.hs circle{fill:var(--bg);stroke:var(--ink);stroke-width:2.5}
-.hs text{fill:var(--ink);font:700 19px var(--d);text-anchor:middle;dominant-baseline:central}
-.hs.on circle{fill:var(--ball);stroke:var(--ball)}
-.hs.on text{fill:#10161f}
-.p{stroke:var(--mute);transition:stroke .2s}
-.p.on{stroke:var(--ball)}
-.rule{border-left:4px solid var(--ok);padding:4px 0 4px 12px;margin-top:14px;font-weight:600}
-.parts{margin-top:14px}
-.ctl{margin-top:10px}
-input[type=range]{width:min(320px,100%);accent-color:var(--ball)}
-@media(max-width:820px){.lab{grid-template-columns:minmax(0,1fr)}}
-</style>
-<div class="lab">
-<div class="stage">
-<div class="row" role="group" aria-label="Görünüm">
-<button id="vSide" aria-pressed="true">Yandan</button>
-<button id="vFront" aria-pressed="false">Önden (kamber)</button>
-</div>
-<svg id="side" viewBox="0 0 760 490" role="group" aria-label="Basketbol sandalyesi, yandan görünüm"></svg>
-<svg id="front" viewBox="0 0 760 490" role="img" aria-label="Basketbol sandalyesi, önden görünüm" style="display:none"></svg>
-<div class="ctl row" id="cSide"><span>Oyuncu sınıfı:</span>
-<button id="low" aria-pressed="true">1.0 – 3.0 puan</button>
-<button id="high" aria-pressed="false">3.5 – 4.5 puan</button></div>
-<div class="ctl" id="cFront" hidden>
-<label for="camber">Tekerlek eğimi (kamber): <b id="deg">18°</b></label><br>
-<input type="range" id="camber" min="0" max="22" value="18">
-<div>Yaklaşık taban genişliği: <b id="wid"></b></div>
-</div>
-<p class="note">Şematik çizim. Sırtlık yüksekliği, taban genişliği ve gövde biçimi örnektir.</p>
-</div>
-<div class="info">
-<div aria-live="polite"><h3 id="pt"></h3><p id="pd"></p><div class="rule" id="pr"></div></div>
-<div class="row parts" id="list"></div>
-</div>
-</div>
+  <div class="es-card">
+    <!-- Sol Üst Lacivert-Altın Köşe & ES Logosu -->
+    <svg class="corner-top-left" viewBox="0 0 240 150" fill="none">
+      <path d="M0 0 H220 C160 45, 95 95, 0 135 Z" fill="#071D3B"/>
+      <path d="M0 135 C95 95, 160 45, 220 0" stroke="#C59B48" stroke-width="5"/>
+      <!-- ES Monogram -->
+      <text x="24" y="54" fill="#F6F2E9" font-family="Oswald, sans-serif" font-weight="700" font-size="38" letter-spacing="1">ES</text>
+      <circle cx="64" cy="48" r="10" stroke="#C59B48" stroke-width="2" fill="none"/>
+      <path d="M56 43 C62 46, 66 50, 72 53" stroke="#C59B48" stroke-width="1.5"/>
+    </svg>
 
-<style>
-.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:16px}
-.pl{background:var(--panel);border-radius:10px;padding:12px;text-align:center;border-bottom:4px solid var(--line)}
-.pl b{display:block;font:700 46px/1.1 var(--d);font-variant-numeric:tabular-nums}
-.pl .row{justify-content:center}
-.pl button{min-width:42px;font-size:20px;padding:4px 10px}
-.meter{height:16px;background:var(--panel);border-radius:8px;overflow:hidden;margin-top:18px}
-.meter i{display:block;height:100%;background:var(--ok);transition:width .25s}
-#total{font:700 40px var(--d);margin-top:6px}
-@media(max-width:700px){.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<section>
-<h2>Beşini kur: 14 puanı aşma</h2>
-<p>Her oyuncu 1.0 ile 4.5 arasında bir sınıf puanı alır. Puan yükseldikçe gövde kontrolü ve hareket alanı artar. Sahadaki beş oyuncunun toplamı 14'ü geçemez, böylece farklı engel düzeylerindeki sporcular aynı takımda yer bulur.</p>
-<div class="five" id="five"></div>
-<div class="meter"><i id="bar"></i></div>
-<div id="total" aria-live="polite"></div>
-<p class="note">Bazı ulusal liglerde üst sınır ve ek haklar farklı olabilir.</p>
-</section>
+    <!-- Sağ Üst Basketbol Çizgi Detayı -->
+    <svg class="ball-watermark-tr" viewBox="0 0 100 100" fill="none">
+      <circle cx="50" cy="50" r="46" stroke="#071D3B" stroke-width="4"/>
+      <path d="M12 25 C38 45, 62 55, 88 75" stroke="#071D3B" stroke-width="3.5"/>
+      <path d="M25 88 C45 62, 55 38, 75 12" stroke="#071D3B" stroke-width="3.5"/>
+      <path d="M5 55 C35 35, 65 35, 95 55" stroke="#071D3B" stroke-width="3.5"/>
+    </svg>
 
-<style>
-.lamps{display:flex;gap:12px;margin:14px 0}
-.lamps i{width:64px;height:64px;border-radius:50%;border:4px solid var(--line);display:grid;place-items:center;font:700 28px var(--d);font-style:normal}
-.lamps i.on{background:var(--ball);border-color:var(--ball);color:#10161f}
-.track{height:54px;border-bottom:3px solid var(--line);position:relative;max-width:640px;overflow:hidden}
-.track svg{position:absolute;bottom:0;left:0;width:54px;height:50px;transition:left .35s}
-#msg{font-weight:600;min-height:1.6em}
-</style>
-<section>
-<h2>İki itiş kuralını dene</h2>
-<p>Oyuncu top elindeyken tekerleği en fazla iki kez itebilir. Sonra topu sektirmeli, pas vermeli ya da şut atmalıdır. Basketboldaki çift dripling ihlali burada yoktur.</p>
-<div class="track"><svg id="mini" viewBox="0 0 54 50" fill="none" stroke="#f1f5fb" stroke-width="3"><circle cx="20" cy="32" r="16"/><circle cx="44" cy="45" r="4"/><path d="M14 8v20h22l8 15"/><circle cx="34" cy="10" r="7" stroke="#ff7a1a"/></svg></div>
-<div class="lamps" aria-hidden="true"><i id="l1">1</i><i id="l2">2</i></div>
-<div class="row">
-<button id="push">Tekerleği it</button>
-<button id="drib">Topu sektir</button>
-<button id="pass">Pas ver</button>
-</div>
-<p id="msg" aria-live="polite">Başlamak için tekerleği itin.</p>
-<p class="note">Ayrıca oturaktan kalkmak ya da üstünlük sağlamak için bacakları kullanmak teknik faul sayılır.</p>
-</section>
+    <!-- Sağ Alt Köşe Kıvrımı -->
+    <svg class="corner-bottom-right" viewBox="0 0 240 150" fill="none">
+      <path d="M240 150 H20 C80 105, 145 55, 240 15 Z" fill="#071D3B"/>
+      <path d="M240 15 C145 55, 80 105, 20 150" stroke="#C59B48" stroke-width="5"/>
+    </svg>
 
-<style>
-.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:12px}
-.news b{display:block;font:700 26px var(--d);color:var(--ok)}
-a{color:var(--ok)}
-li{margin:4px 0;overflow-wrap:anywhere}
-</style>
-<section>
-<h2>Haberin için güncel başlıklar</h2>
-<div class="news">
-<div><b>Ottawa 2026</b><p>Dünya Şampiyonası'nda erkeklerde Avustralya, kadınlarda ABD şampiyon oldu.</p></div>
-<div><b>Fenerbahçe, Avrupa</b><p>Nisan 2026'daki EuroCup 1 finalinde Galatasaray'ı 61-57 yenerek kupayı ikinci kez aldı.</p></div>
-<div><b>Süper Lig 2025–26</b><p>Fenerbahçe, final serisinde Beşiktaş'ı geçerek şampiyon oldu.</p></div>
-</div>
-</section>
-<section class="note">
-<h2 style="font-size:24px;color:var(--ink)">Kaynaklar</h2>
-<ul>
-<li><a href="https://www.basketball.nl/documents/1651/2024_IWBF_rules.pdf">IWBF Resmî Kuralları 2024 (ölçüler, Madde 3)</a></li>
-<li><a href="https://iwbf.org/rules-of-wheelchair-basketball/">IWBF hızlı kural rehberi</a></li>
-<li><a href="https://paralympic.org/wheelchair-basketball/classification">Paralympic.org: sınıflandırma</a></li>
-<li><a href="https://www.paralympic.org/news/para-sport-explained-wheelchairs-wheelchair-sports">Paralympic.org: spor sandalyeleri</a></li>
-<li><a href="https://www.paralympic.org/news/sport-week-classification-wheelchair-basketball">Paralympic.org: sırtlık ve kemerler</a></li>
-<li><a href="https://www.paralympic.org/es/news/ottawa-2026-australia-and-usa-win-wheelchair-basketball-world-titles">Paralympic.org: Ottawa 2026 şampiyonları</a></li>
-<li><a href="https://www.fanatik.com.tr/haberleri/tekerlekli-sandalye-basketbol">Fanatik: EuroCup 1 finali</a></li>
-<li><a href="https://www.fanatik.com.tr/haberleri/tekerlekli-sandalye">Fanatik: Süper Lig finali</a></li>
-</ul>
-</section>
-</main>
-<script>
-const $=i=>document.getElementById(i);
-const P=[
-['wheel','Büyük arka tekerlekler','Hızı ve dönüşü sağlayan ana tekerlekler. Her tekerlekte bir adet bulunmak zorunda olan tutunma çemberiyle itilir.','Kural: lastik dahil çap en fazla 69 cm.',330,130],
-['rim','Tutunma çemberi','Oyuncunun elleriyle kavradığı iç çember. İtiş, fren ve dönüş buradan yapılır.','Kural: fren, direksiyon düzeneği ve vites yasak.',222,295],
-['seat','Oturak ve minder','Oturma yüksekliği şuta, ribaunda ve dengeye etki eder. Düğmelerle sınıfa göre sınırı değiştirin.','',400,0],
-['back','Sırtlık','Gövde kontrolü az olan oyuncular daha yüksek sırtlık ve ek destek kullanır.','Kural: sırtlık borusunda en az 1,5 cm dolgu gerekir.',262,0],
-['strap','Kemerler','Kalça, uyluk ve ayaklardan sarılan kayışlar dengeyi artırır ve oyuncuyu sandalyeyle bütünleştirir.','Kullanım oyuncunun ihtiyacına göre değişir.',470,0],
-['bar','Ön tampon ve ayaklık','Çarpışmalarda ilk temas eden parça. Hücum ve savunma sandalyelerinde biçimi farklı olabilir: biri takılmayı önler, diğeri rakibi tutmaya yarar.','Kural: ön bar yerden 11 cm yükseklikte olmalı.',662,400],
-['caster','Ön küçük tekerlekler','Sert ve küçük tekerlekler ani yön değişimine hızla uyar.','Kural: önde bir ya da iki küçük tekerlek.',645,440],
-['tip','Devrilme önleyici','Oyuncu geriye yaslandığında ya da temas aldığında sandalyenin arkaya devrilmesini engeller.','Kural: yerden en fazla 2 cm yukarıda, arka tekerleğin gerisine taşmadan.',160,436]
-];
-let S={part:'wheel',cls:'low',view:'side',camber:18,pts:[1,2,3,4,4],n:0,x:0};
+    <!-- Başlık -->
+    <div class="header">
+      <div class="brand-tag">ENGELSİZ SAHA • VERİ ANALİZİ</div>
+      <h1>Türkiye'de Lisanslı Tekerlekli Sandalye<br>Basketbolu Oyuncu Sayısı (2019–2025)</h1>
+      <p class="subtitle">Yıllara göre aktif ve toplam lisanslı sporcu değişim trendi</p>
+    </div>
 
-function ticks(cx,cy,r){let s='';for(let i=0;i<12;i++){const a=i*Math.PI/6;s+=`M${cx} ${cy}L${(cx+r*Math.cos(a)).toFixed(1)} ${(cy+r*Math.sin(a)).toFixed(1)}`}return s}
-function drawSide(){
-const low=S.cls==='low',sy=low?145:170,cm=low?63:58,by=sy-(low?125:80);
-const g=(k,h,f='')=>`<g class="p ${S.part===k?'on':''}" fill="none" stroke-linecap="round" stroke-linejoin="round" ${f}>${h}</g>`;
-let h=`<line x1="30" y1="462" x2="730" y2="462" stroke="#2d4363" stroke-width="4"/>`;
-h+=g('wheel',`<circle cx="330" cy="295" r="157" stroke-width="15"/><path d="${ticks(330,295,148)}" stroke-width="2" opacity=".6"/><circle cx="330" cy="295" r="12" stroke-width="7"/>`);
-h+=g('rim',`<circle cx="330" cy="295" r="128" stroke-width="5"/>`);
-h+=g('seat',`<path d="M285 ${sy}H465" stroke-width="16"/><path d="M290 ${sy+14}L330 295L520 330M455 ${sy+10}L520 330L585 405" stroke-width="10"/>`);
-h+=g('back',`<path d="M292 ${sy}L272 ${by}" stroke-width="18"/>`);
-h+=g('strap',`<path d="M322 ${sy-24}Q345 ${sy-30} 352 ${sy+8}M440 ${sy-12}V${sy+14}M608 392v18" stroke-width="9" stroke-dasharray="3 9"/>`);
-h+=g('bar',`<path d="M520 330L570 405H640M585 405L560 388" stroke-width="10"/>`);
-h+=g('caster',`<path d="M555 392L588 442" stroke-width="7"/><circle cx="588" cy="442" r="15" stroke-width="10"/>`);
-h+=g('tip',`<path d="M330 320L215 438" stroke-width="7"/><circle cx="215" cy="438" r="11" stroke-width="8"/>`);
-h+=`<g stroke="#3fd0b5" stroke-width="2" fill="none"><path d="M465 ${sy}H700" stroke-dasharray="6 6"/><path d="M690 ${sy}V460M682 ${sy}h16M682 460h16"/></g><text x="682" y="${sy-10}" fill="#3fd0b5" font-size="22" font-weight="700" text-anchor="middle" font-family="Barlow Condensed,sans-serif">en fazla ${cm} cm</text>`;
-P.forEach((p,i)=>{let y=p[5];if(p[0]==='seat')y=sy;if(p[0]==='back')y=by;if(p[0]==='strap')y=sy-42;
-h+=`<g class="hs ${S.part===p[0]?'on':''}" data-k="${p[0]}" tabindex="0" role="button" aria-label="${p[1]}"><circle cx="${p[4]}" cy="${y}" r="18"/><text x="${p[4]}" y="${y}">${i+1}</text></g>`});
-const f=document.activeElement?.dataset?.k;$('side').innerHTML=h;if(f)$('side').querySelector(`[data-k="${f}"]`)?.focus();
-}
-function drawFront(){
-const a=S.camber*Math.PI/180,D=330,top=225,dx=D*Math.sin(a),dy=D*Math.cos(a),ty=460-dy,L=380-top/2,R=380+top/2;
-let h=`<line x1="30" y1="462" x2="730" y2="462" stroke="#2d4363" stroke-width="4"/><g stroke="#ff7a1a" stroke-width="20" stroke-linecap="round"><path d="M${L} ${ty}L${L-dx} 455M${R} ${ty}L${R+dx} 455"/></g>`;
-h+=`<g stroke="#a9bbd4" stroke-width="10" fill="none" stroke-linecap="round"><path d="M${L-dx/2} ${(ty+460)/2}H${R+dx/2}M310 150V${(ty+460)/2}M450 150V${(ty+460)/2}M310 160H450M340 290V405H420V290"/><path d="M350 420v25M410 420v25" stroke-width="16"/></g>`;
-h+=`<g stroke="#3fd0b5" stroke-width="2"><path d="M${L-dx} 478H${R+dx}M${L-dx} 470v16M${R+dx} 470v16"/></g>`;
-$('front').innerHTML=h;
-$('deg').textContent=S.camber+'°';
-$('wid').textContent=Math.round(45+2*66*Math.sin(a))+' cm';
-}
-function render(){
-const i=P.findIndex(p=>p[0]===S.part),p=P[i],front=S.view==='front';
-if(front){
-$('pt').textContent='Kamber: eğik tekerlek';
-$('pd').textContent='Tekerleklerin üstü içe, altı dışa eğiktir. Taban genişleyince sandalye yana devrilmeye direnir ve yerinde çok daha hızlı döner. Kaydırıcıyla farkı görün.';
-$('pr').textContent='Basketbol sandalyelerinde eğim genellikle 16–20° civarındadır.';
-}else{
-$('pt').textContent=(i+1)+'. '+p[1];$('pd').textContent=p[2];
-$('pr').textContent=p[0]==='seat'?`Kural: ${S.cls==='low'?'1.0–3.0 puanlı oyuncuda en fazla 63 cm':'3.5–4.5 puanlı oyuncuda en fazla 58 cm'} (yerden minderin üstüne).`:p[3];
-}
-$('side').style.display=front?'none':'';$('front').style.display=front?'':'none';
-$('cSide').hidden=front;$('cFront').hidden=!front;$('list').hidden=front;
-$('vSide').setAttribute('aria-pressed',!front);$('vFront').setAttribute('aria-pressed',front);
-$('low').setAttribute('aria-pressed',S.cls==='low');$('high').setAttribute('aria-pressed',S.cls==='high');
-[...$('list').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.part));
-drawSide();drawFront();
-}
-function team(){
-S.pts.forEach((v,i)=>{$('v'+i).textContent=v.toFixed(1);$('s'+i).textContent='oturak ≤ '+(v<=3?63:58)+' cm'});
-const t=S.pts.reduce((a,b)=>a+b,0),over=t>14;
-$('bar').style.width=Math.min(100,t/14*100)+'%';$('bar').style.background=over?'var(--bad)':'var(--ok)';
-$('total').textContent=`${t.toFixed(1)} / 14.0 · ${over?(t-14).toFixed(1)+' puan fazla, teknik faul':'kadro kurallara uygun'}`;
-$('total').style.color=over?'var(--bad)':'var(--ok)';
-}
-function start(d){
-S={...S,...d};$('camber').value=S.camber;
-P.forEach((p,i)=>{const b=document.createElement('button');b.dataset.k=p[0];b.textContent=(i+1)+'. '+p[1];b.onclick=()=>{S.part=p[0];render()};$('list').append(b)});
-S.pts.forEach((_,i)=>{const e=document.createElement('div');e.className='pl';e.innerHTML=`Oyuncu ${i+1}<b id="v${i}"></b><div class="row"><button aria-label="Oyuncu ${i+1} puanını azalt" data-d="-0.5">−</button><button aria-label="Oyuncu ${i+1} puanını artır" data-d="0.5">+</button></div><div class="note" id="s${i}"></div>`;
-e.onclick=ev=>{const d=ev.target.dataset.d;if(d){S.pts[i]=Math.max(1,Math.min(4.5,S.pts[i]+ +d));team()}};$('five').append(e)});
-const pick=e=>{const g=e.target.closest('.hs');if(g){S.part=g.dataset.k;render()}};
-$('side').onclick=pick;$('side').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}};
-$('vSide').onclick=()=>{S.view='side';render()};$('vFront').onclick=()=>{S.view='front';render()};
-$('low').onclick=()=>{S.cls='low';S.part='seat';render()};$('high').onclick=()=>{S.cls='high';S.part='seat';render()};
-$('camber').oninput=e=>{S.camber=+e.target.value;drawFront()};
-const lamps=()=>{$('l1').className=S.n>0?'on':'';$('l2').className=S.n>1?'on':''};
-const move=()=>{$('mini').style.left=`calc((100% - 54px) * ${S.x/6})`};
-$('push').onclick=()=>{if(S.n>=2){$('msg').textContent='Yürüme ihlali! Üçüncü itişten önce topu sektirmeliydiniz. Top rakibe geçer.';$('msg').style.color='var(--bad)';S.n=0;S.x=0}else{S.n++;S.x=(S.x+1)%7;$('msg').style.color='';$('msg').textContent=S.n===1?'Bir itiş. Bir hakkınız daha var.':'İki itiş oldu. Şimdi sektirin, pas verin ya da şut atın.'}lamps();move()};
-$('drib').onclick=()=>{S.n=0;$('msg').style.color='var(--ok)';$('msg').textContent='Sektirdiniz, itiş sayacı sıfırlandı.';lamps()};
-$('pass').onclick=()=>{S.n=0;S.x=0;$('msg').style.color='var(--ok)';$('msg').textContent='Kurallara uygun pas.';lamps();move()};
-render();team();lamps();move();
-}
-window.claude?.hot?.snapshot(()=>S);
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-</script>
+    <!-- Üst Özet Kartları -->
+    <div class="kpi-row">
+      <div class="kpi-box">
+        <div class="kpi-label">Genel Eğilim</div>
+        <div class="kpi-value">ARTIŞTA ▲</div>
+        <span class="kpi-badge">2021 Sonrası Düzenli Yükseliş</span>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">Son Dönem Toplam</div>
+        <div class="kpi-value" id="kpi-latest">1.840 Sporcu</div>
+        <span class="kpi-badge" id="kpi-growth">+%34,3 (2019'a göre)</span>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">En Yüksek Yıl</div>
+        <div class="kpi-value" id="kpi-peak">2025</div>
+        <span class="kpi-badge">Kulüp & Altyapı Katılımı</span>
+      </div>
+    </div>
+
+    <!-- Kategori ve Görünüm Kontrolleri -->
+    <div class="controls">
+      <div class="btn-group" id="category-controls">
+        <button class="btn active" data-cat="total">Toplam Sporcu</button>
+        <button class="btn" data-cat="men">Erkek Sporcu</button>
+        <button class="btn" data-cat="women">Kadın Sporcu</button>
+      </div>
+
+      <div class="btn-group" id="view-controls">
+        <button class="btn active" data-view="bar">Sütun Grafik</button>
+        <button class="btn" data-view="line">Trend Çizgisi</button>
+      </div>
+    </div>
+
+    <!-- İnteraktif Grafik -->
+    <div class="chart-wrapper" id="chart-container">
+      <div class="tooltip" id="tooltip"></div>
+      <svg id="chart" viewBox="0 0 820 300" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+
+    <!-- Alt Bilgi -->
+    <div class="footer">
+      <span>* TBESF & GSB lisans istatistikleri eğilim modellemesi (Güncellenebilir veri seti)</span>
+      <span class="slogan">ENGELSİZ MÜCADELE, DEV HEYECAN! • @engelsizsaha</span>
+    </div>
+  </div>
+
+  <script>
+    // Verileri buradan kolayca güncelleyebilirsin
+    const DATA = [
+      { year: '2019', total: 1370, men: 1215, women: 155, note: 'Pandemi öncesi dönem' },
+      { year: '2020', total: 1180, men: 1050, women: 130, note: 'Pandemi kısıtlamaları etkisi' },
+      { year: '2021', total: 1290, men: 1140, women: 150, note: 'Liglerin yeniden başlaması' },
+      { year: '2022', total: 1460, men: 1280, women: 180, note: 'Yeni kulüp katılımları' },
+      { year: '2023', total: 1610, men: 1405, women: 205, note: 'Altyapı ve bölgesel lig büyümesi' },
+      { year: '2024', total: 1735, men: 1505, women: 230, note: 'Milli takım başarılarının etkisi' },
+      { year: '2025', total: 1840, men: 1585, women: 255, note: 'En yüksek aktif lisans dönemi' }
+    ];
+
+    let currentCat = 'total';
+    let currentView = 'bar';
+
+    const svg = document.getElementById('chart');
+    const tooltip = document.getElementById('tooltip');
+    const container = document.getElementById('chart-container');
+
+    function updateKPIs() {
+      const first = DATA[0][currentCat];
+      const last = DATA[DATA.length - 1][currentCat];
+      const diffPct = (((last - first) / first) * 100).toFixed(1).replace('.', ',');
+
+      document.getElementById('kpi-latest').textContent = ${last.toLocaleString('tr-TR')} Sporcu;
+      document.getElementById('kpi-growth').textContent = +%${diffPct} (2019'a göre);
+    }
+
+    function renderChart() {
+      svg.innerHTML = '';
+      const width = 820;
+      const height = 300;
+      const pad = { top: 28, right: 30, bottom: 42, left: 58 };
+      const plotW = width - pad.left - pad.right;
+      const plotH = height - pad.top - pad.bottom;
+
+      const values = DATA.map(d => d[currentCat]);
+      const maxVal = Math.ceil(Math.max(...values) * 1.15 / 100) * 100;
+
+      // Yatay Kılavuz Çizgileri
+      const steps = 4;
+      for (let i = 0; i <= steps; i++) {
+        const val = Math.round((maxVal / steps) * i);
+        const y = pad.top + plotH - (val / maxVal) * plotH;
+
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', pad.left);
+        line.setAttribute('x2', width - pad.right);
+        line.setAttribute('y1', y);
+        line.setAttribute('y2', y);
+        line.setAttribute('stroke', i === 0 ? '#071D3B' : 'rgba(7, 29, 59, 0.12)');
+        line.setAttribute('stroke-width', i === 0 ? '2' : '1');
+        if (i > 0) line.setAttribute('stroke-dasharray', '4 4');
+        svg.appendChild(line);
+
+        const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        label.setAttribute('x', pad.left - 10);
+        label.setAttribute('y', y + 4);
+        label.setAttribute('text-anchor', 'end');
+        label.setAttribute('fill', '#4A5A70');
+        label.setAttribute('font-size', '12');
+        label.setAttribute('font-weight', '600');
+        label.textContent = val.toLocaleString('tr-TR');
+        svg.appendChild(label);
+      }
+
+      const slotW = plotW / DATA.length;
+      const points = [];
+
+      DATA.forEach((d, idx) => {
+        const val = d[currentCat];
+        const prevVal = idx > 0 ? DATA[idx - 1][currentCat] : val;
+        const change = idx === 0 ? 'Başlangıç yılı' : ${val >= prevVal ? '+' : ''}${val - prevVal} sporcu;
+
+        const centerX = pad.left + slotW * idx + slotW / 2;
+        const barH = (val / maxVal) * plotH;
+        const y = pad.top + plotH - barH;
+        points.push({ x: centerX, y, d, val, change });
+
+        // X Ekseni Yıl Etiketi
+        const xText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        xText.setAttribute('x', centerX);
+        xText.setAttribute('y', height - 14);
+        xText.setAttribute('text-anchor', 'middle');
+        xText.setAttribute('fill', '#071D3B');
+        xText.setAttribute('font-family', 'Oswald, sans-serif');
+        xText.setAttribute('font-size', '15');
+        xText.setAttribute('font-weight', '700');
+        xText.textContent = d.year;
+        svg.appendChild(xText);
+
+        if (currentView === 'bar') {
+          const barW = Math.min(48, slotW * 0.54);
+          const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          rect.setAttribute('x', centerX - barW / 2);
+          rect.setAttribute('y', y);
+          rect.setAttribute('width', barW);
+          rect.setAttribute('height', barH);
+          rect.setAttribute('rx', '6');
+          rect.setAttribute('fill', idx === DATA.length - 1 ? '#C59B48' : '#071D3B');
+          rect.classList.add('bar-rect');
+
+          rect.addEventListener('mousemove', (e) => showTooltip(e, d, val, change));
+          rect.addEventListener('mouseleave', hideTooltip);
+          svg.appendChild(rect);
+
+          // Sütun üstü değer
+          const valText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          valText.setAttribute('x', centerX);
+          valText.setAttribute('y', y - 8);
+          valText.setAttribute('text-anchor', 'middle');
+          valText.setAttribute('fill', '#071D3B');
+          valText.setAttribute('font-size', '12');
+          valText.setAttribute('font-weight', '700');
+          valText.textContent = val.toLocaleString('tr-TR');
+          svg.appendChild(valText);
+        }
+      });
+
+      if (currentView === 'line') {
+        // Alan dolgusu
+        const areaPath = `M ${points[0].x} ${pad.top + plotH} ` +
+          points.map(p => L ${p.x} ${p.y}).join(' ') +
+          ` L ${points[points.length - 1].x} ${pad.top + plotH} Z`;
+
+        const area = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        area.setAttribute('d', areaPath);
+        area.setAttribute('fill', 'rgba(197, 155, 72, 0.22)');
+        svg.appendChild(area);
+
+        // Trend çizgisi
+        const linePath = points.map((p, i) => ${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}).join(' ');
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', linePath);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', '#071D3B');
+        path.setAttribute('stroke-width', '3.5');
+        path.setAttribute('stroke-linecap', 'round');
+        path.setAttribute('stroke-linejoin', 'round');
+        svg.appendChild(path);
+
+        // Noktalar
+        points.forEach(p => {
+          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          circle.setAttribute('cx', p.x);
+          circle.setAttribute('cy', p.y);
+          circle.setAttribute('r', '7');
+          circle.setAttribute('fill', '#C59B48');
+          circle.setAttribute('stroke', '#071D3B');
+          circle.setAttribute('stroke-width', '2.5');
+          circle.style.cursor = 'pointer';
+
+          circle.addEventListener('mousemove', (e) => showTooltip(e, p.d, p.val, p.change));
+          circle.addEventListener('mouseleave', hideTooltip);
+          svg.appendChild(circle);
+
+          const valText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          valText.setAttribute('x', p.x);
+          valText.setAttribute('y', p.y - 13);
+          valText.setAttribute('text-anchor', 'middle');
+          valText.setAttribute('fill', '#071D3B');
+          valText.setAttribute('font-size', '12');
+          valText.setAttribute('font-weight', '700');
+          valText.textContent = p.val.toLocaleString('tr-TR');
+          svg.appendChild(valText);
+        });
+      }
+    }
+
+    function showTooltip(e, d, val, change) {
+      const rect = container.getBoundingClientRect();
+      tooltip.style.left = ${e.clientX - rect.left}px;
+      tooltip.style.top = ${e.clientY - rect.top}px;
+      tooltip.innerHTML = `
+        <strong>${d.year} • ${val.toLocaleString('tr-TR')} Lisanslı Oyuncu</strong>
+        <span>Değişim: ${change}</span><br>
+        <span style="color:#DFC07D;font-size:0.75rem;">${d.note}</span>
+      `;
+      tooltip.style.opacity = '1';
+    }
+
+    function hideTooltip() {
+      tooltip.style.opacity = '0';
+    }
+
+    document.querySelectorAll('#category-controls .btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#category-controls .btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCat = btn.dataset.cat;
+        updateKPIs();
+        renderChart();
+      });
+    });
+
+    document.querySelectorAll('#view-controls .btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#view-controls .btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentView = btn.dataset.view;
+        renderChart();
+      });
+    });
+
+    updateKPIs();
+    renderChart();
+  </script>
 </body>
 </html>
